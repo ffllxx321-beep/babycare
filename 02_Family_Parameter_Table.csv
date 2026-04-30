@@ -1,0 +1,33 @@
+ParameterName,ParameterType,Discipline,Group,IsInstance,DefaultOrValue,Unit,Description
+SY_UpperSwingAngle,Angle,Common,Geometry,TRUE,0,deg,Upper structure swing around Z-axis
+SY_BoomAngle,Angle,Common,Geometry,TRUE,32,deg,Boom rotation at root pin
+SY_StickAngle,Angle,Common,Geometry,TRUE,-62,deg,Stick relative to boom
+SY_BucketAngle,Angle,Common,Geometry,TRUE,-68,deg,Bucket relative to stick
+SY_ShowHydraulicCylinders,YesNo,Common,Visibility,TRUE,1,,Hydraulic cylinder visibility
+SY_ShowSANYDecals,YesNo,Common,Visibility,TRUE,1,,SANY decals visibility
+SY_TransportLength,Length,Common,Dimensions,FALSE,10700,mm,Transport overall length
+SY_TransportWidth,Length,Common,Dimensions,FALSE,3190,mm,Overall width
+SY_TransportHeight,Length,Common,Dimensions,FALSE,3470,mm,Transport height
+SY_UpperWidth,Length,Common,Dimensions,FALSE,2998,mm,Upper structure width
+SY_CabTopHeight,Length,Common,Dimensions,FALSE,3280,mm,Cab roof height
+SY_TrackShoeWidth,Length,Common,Dimensions,FALSE,600,mm,Standard track shoe width
+SY_TrackGauge,Length,Common,Dimensions,FALSE,2590,mm,Track gauge
+SY_MinGroundClearance,Length,Common,Dimensions,FALSE,540,mm,Minimum ground clearance
+SY_TailSwingRadius,Length,Common,Dimensions,FALSE,3237,mm,Tail swing radius
+SY_TrackGroundLength,Length,Common,Dimensions,FALSE,3916,mm,Track ground contact length
+SY_TrackLength,Length,Common,Dimensions,FALSE,5066,mm,Track total length
+SY_BoomLength,Length,Common,Dimensions,FALSE,6150,mm,Boom length
+SY_StickLength,Length,Common,Dimensions,FALSE,2900,mm,Stick length
+SY_MaxDigHeight,Length,Common,Dimensions,FALSE,10248,mm,Maximum digging height
+SY_MaxDumpHeight,Length,Common,Dimensions,FALSE,7205,mm,Maximum dumping height
+SY_MaxDigDepth,Length,Common,Dimensions,FALSE,6571,mm,Maximum digging depth
+SY_MaxDigRadius,Length,Common,Dimensions,FALSE,10444,mm,Maximum digging radius
+SY_MinSwingRadius,Length,Common,Dimensions,FALSE,4000,mm,Minimum swing radius
+SY_MinSwingRadiusMaxHeight,Length,Common,Dimensions,FALSE,8405,mm,Maximum height at minimum swing radius
+MAT_BodyYellow,Material,Common,Materials,FALSE,,,
+MAT_TrackBlack,Material,Common,Materials,FALSE,,,
+MAT_BucketDark,Material,Common,Materials,FALSE,,,
+MAT_Glass,Material,Common,Materials,FALSE,,,
+MAT_HydraulicChrome,Material,Common,Materials,FALSE,,,
+MAT_HoseRubber,Material,Common,Materials,FALSE,,,
+MAT_DecalRedWhiteBlack,Material,Common,Materials,FALSE,,,

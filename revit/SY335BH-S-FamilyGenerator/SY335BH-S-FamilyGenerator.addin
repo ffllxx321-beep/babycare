@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Name>SY335BH-S Family Generator</Name>
+    <Assembly>C:\RevitAddins\SY335BH-S-FamilyGenerator\SY335BH-S-FamilyGenerator.dll</Assembly>
+    <AddInId>8D83C886-B739-4ACD-A9DB-1BC78F315B7A</AddInId>
+    <FullClassName>SY335BH_S_FamilyGenerator.SY335FamilyCommand</FullClassName>
+    <VendorId>SANY</VendorId>
+    <VendorDescription>Parametric native Revit family generator for SY335BH-S excavator.</VendorDescription>
+  </AddIn>
+</RevitAddIns>
