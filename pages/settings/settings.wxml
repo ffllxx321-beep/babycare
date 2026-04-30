@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="card">
+    <button class="big-btn" bindtap="onExport">导出 JSON</button>
+    <view wx:if="{{exportText}}" class="input" selectable>{{exportText}}</view>
+    <input class="input" placeholder="粘贴 JSON 后点导入" bindinput="onImportInput" value="{{importText}}" />
+    <button class="small-btn" bindtap="onImport">导入 JSON</button>
+  </view>
+  <view class="card">
+    <button class="small-btn" style="color:#c00;border-color:#f3b2b2;" bindtap="onClear">清空数据</button>
+  </view>
+</view>

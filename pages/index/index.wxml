@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">小娃记</view>
+    <view class="row"><text class="muted">上次喂奶</text><text>{{summary.lastFeed}}</text></view>
+    <view class="row"><text class="muted">今日喂奶</text><text>{{summary.feedCount}}</text></view>
+    <view class="row"><text class="muted">今日尿布</text><text>{{summary.diaperCount}}</text></view>
+    <view class="row"><text class="muted">今日睡眠</text><text>{{summary.sleepCount}}</text></view>
+    <view class="row"><text class="muted">最近体温</text><text>{{summary.lastTemp}}</text></view>
+  </view>
+
+  <view class="grid-2" style="margin-bottom:20rpx;">
+    <button class="big-btn" bindtap="onFeed">喂奶</button>
+    <button class="big-btn" bindtap="onDiaper">尿布</button>
+    <button class="big-btn" bindtap="onSleep">睡觉</button>
+    <button class="big-btn" bindtap="onTemp">体温</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">最近 5 条</view>
+    <block wx:for="{{latest}}" wx:key="id">
+      <view class="row">
+        <text>{{item.typeLabel}} {{item.valueLabel}}</text>
+        <text class="muted">{{item.time}}</text>
+      </view>
+    </block>
+  </view>
+</view>

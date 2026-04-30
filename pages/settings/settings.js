@@ -1,0 +1,2 @@
+const store=require('../../utils/store');
+Page({data:{exportText:'',importText:''},onExport(){this.setData({exportText:store.exportData()})},onImportInput(e){this.setData({importText:e.detail.value})},onImport(){try{store.importData(this.data.importText);wx.showToast({title:'导入成功'});}catch(e){wx.showToast({title:'导入失败',icon:'error'});}},onClear(){wx.showModal({title:'确认清空？',success:res=>{if(res.confirm){store.clearAll();this.setData({exportText:'',importText:''});wx.showToast({title:'已清空'});}}})}})

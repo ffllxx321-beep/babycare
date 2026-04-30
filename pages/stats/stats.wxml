@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="card">
+    <view class="row"><text>总记录</text><text>{{stats.total}}</text></view>
+    <view class="row"><text>喂奶</text><text>{{stats.feed}}</text></view>
+    <view class="row"><text>尿布</text><text>{{stats.diaper}}</text></view>
+    <view class="row"><text>睡觉</text><text>{{stats.sleep}}</text></view>
+    <view class="row"><text>体温</text><text>{{stats.temperature}}</text></view>
+    <view class="row"><text>平均奶量(ml)</text><text>{{stats.avgFeed}}</text></view>
+  </view>
+</view>

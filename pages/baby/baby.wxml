@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="card">
+    <input class="input" placeholder="名字" value="{{baby.name}}" data-key="name" bindinput="onInput" />
+    <input class="input" placeholder="生日 YYYY-MM-DD" value="{{baby.birthday}}" data-key="birthday" bindinput="onInput" />
+    <input class="input" placeholder="性别" value="{{baby.gender}}" data-key="gender" bindinput="onInput" />
+    <button class="big-btn" bindtap="onSave">保存</button>
+  </view>
+</view>
