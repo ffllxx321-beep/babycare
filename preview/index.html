@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>小娃记 预览</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:0;background:#f6f7fb;color:#111}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.note{font-size:12px;color:#666;background:#fff3cd;padding:10px;border-radius:10px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:#f6f7fb;padding:6px 0}
+.tabs button,.big{flex:1;border:none;border-radius:12px;padding:12px 10px;font-size:16px}
+.tabs button{background:#fff;border:1px solid #d7dded}
+.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{background:#2b6cff;color:#fff;font-weight:700}
+input,textarea,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d7dded;border-radius:10px;margin:6px 0}
+.hide{display:none}
+</style>
+</head>
+<body><div class="wrap">
+<div class="note">这是浏览器预览原型，不是微信小程序运行代码。</div>
+<div class="tabs">
+<button onclick="show('home')">首页</button><button onclick="show('timeline')">时间线</button><button onclick="show('stats')">统计</button><button onclick="show('baby')">宝宝</button><button onclick="show('settings')">设置</button>
+</div>
+<div id="home" class="page"></div><div id="timeline" class="page hide"></div><div id="stats" class="page hide"></div><div id="baby" class="page hide"></div><div id="settings" class="page hide"></div>
+</div>
+<script>
+const RK='xiaowaji_records',BK='xiaowaji_baby';
+const S={getR:()=>JSON.parse(localStorage.getItem(RK)||'[]'),setR:v=>localStorage.setItem(RK,JSON.stringify(v)),getB:()=>JSON.parse(localStorage.getItem(BK)||'{"name":"","birthday":"","gender":""}'),setB:v=>localStorage.setItem(BK,JSON.stringify(v))};
+const tmap={feed:'喂奶',diaper:'尿布',sleep:'睡觉',temperature:'体温'};
+const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function add(type,value='',unit=''){const r=S.getR();r.unshift({id:Date.now()+''+Math.random(),type,value,unit,note:'',createdAt:Date.now()});S.setR(r);render()}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hide'));document.getElementById(id).classList.remove('hide')}
+function render(){const r=S.getR();const today0=new Date();today0.setHours(0,0,0,0);const today=r.filter(x=>x.createdAt>=today0.getTime());
+const lf=r.find(x=>x.type==='feed'),lt=r.find(x=>x.type==='temperature');
+document.getElementById('home').innerHTML=`<div class='card'><b>小娃记</b>
+<div class='row'><span>上次喂奶</span><span>${lf?fmt(lf.createdAt):'-'}</span></div><div class='row'><span>今日喂奶</span><span>${today.filter(x=>x.type==='feed').length}</span></div><div class='row'><span>今日尿布</span><span>${today.filter(x=>x.type==='diaper').length}</span></div><div class='row'><span>今日睡眠</span><span>${today.filter(x=>x.type==='sleep').length}</span></div><div class='row'><span>最近体温</span><span>${lt?(lt.value+lt.unit):'-'}</span></div></div>
+<div class='grid'><button class='big' onclick='feed()'>喂奶</button><button class='big' onclick='diaper()'>尿布</button><button class='big' onclick='add("sleep")'>睡觉</button><button class='big' onclick='temp()'>体温</button></div>
+<div class='card'><b>最近5条</b>${r.slice(0,5).map(x=>`<div class='row'><span>${tmap[x.type]} ${x.value||''}${x.unit||''}</span><span>${fmt(x.createdAt)}</span></div>`).join('')}</div>`;
+document.getElementById('timeline').innerHTML=r.map(x=>`<div class='card'><div class='row'><span>${tmap[x.type]} ${x.value||''}${x.unit||''}</span><span>${fmt(x.createdAt)}</span></div></div>`).join('')||"<div class='card'>暂无</div>";
+const f=r.filter(x=>x.type==='feed'&&+x.value>0),avg=f.length?(f.reduce((s,x)=>s+(+x.value),0)/f.length).toFixed(1):'-';
+document.getElementById('stats').innerHTML=`<div class='card'><div class='row'><span>总记录</span><span>${r.length}</span></div><div class='row'><span>喂奶</span><span>${r.filter(x=>x.type==='feed').length}</span></div><div class='row'><span>尿布</span><span>${r.filter(x=>x.type==='diaper').length}</span></div><div class='row'><span>睡觉</span><span>${r.filter(x=>x.type==='sleep').length}</span></div><div class='row'><span>体温</span><span>${r.filter(x=>x.type==='temperature').length}</span></div><div class='row'><span>平均奶量ml</span><span>${avg}</span></div></div>`;
+const b=S.getB();document.getElementById('baby').innerHTML=`<div class='card'><input id='bn' placeholder='名字' value='${b.name||''}'/><input id='bb' placeholder='生日 YYYY-MM-DD' value='${b.birthday||''}'/><input id='bg' placeholder='性别' value='${b.gender||''}'/><button class='big' onclick='saveBaby()'>保存</button></div>`;
+document.getElementById('settings').innerHTML=`<div class='card'><button class='big' onclick='exp()'>导出JSON</button><textarea id='ex' rows='8'></textarea><textarea id='im' rows='6' placeholder='粘贴JSON'></textarea><button onclick='imp()'>导入JSON</button></div><div class='card'><button onclick='clr()' style='color:#c00'>清空数据</button></div>`;
+}
+function feed(){const v=prompt('奶量 ml','90');if(v!==null)add('feed',v,'ml')}
+function diaper(){const v=prompt('尿布: 尿/便/尿便','尿');if(v!==null)add('diaper',v,'')}
+function temp(){const v=prompt('体温 ℃','36.8');if(v!==null)add('temperature',v,'℃')}
+function saveBaby(){S.setB({name:bn.value,birthday:bb.value,gender:bg.value});alert('已保存')}
+function exp(){ex.value=JSON.stringify({baby:S.getB(),records:S.getR()},null,2)}
+function imp(){try{const d=JSON.parse(im.value);if(!Array.isArray(d.records)||typeof d.baby!=='object')throw Error();S.setB(d.baby);S.setR(d.records);render();alert('导入成功')}catch(e){alert('导入失败')}}
+function clr(){if(confirm('确认清空?')){localStorage.removeItem(RK);localStorage.removeItem(BK);render()}}
+render();
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "description": "喂了么-小娃记 MVP",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.2",
+  "appid": "touristappid",
+  "projectname": "xiaowaji",
+  "simulatorType": "wechat",
+  "condition": {}
+}

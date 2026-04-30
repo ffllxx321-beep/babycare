@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="card" wx:for="{{records}}" wx:key="id">
+    <view class="row"><text>{{item.typeLabel}} {{item.valueLabel}}</text><text>{{item.time}}</text></view>
+    <view class="muted" wx:if="{{item.note}}">{{item.note}}</view>
+  </view>
+</view>
